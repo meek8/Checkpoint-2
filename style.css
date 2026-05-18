@@ -1,0 +1,319 @@
+/* --- Design Variables --- */
+:root {
+    --bg-yellow: #F9F5CB;       /* Warm Pinterest cream yellow */
+    --accent-red: #E60023;      /* Crisp bold signature red */
+    --text-dark: #111111;       /* Deep rich off-black */
+    --text-muted: #5F5F5F;
+    --card-shadow: rgba(0, 0, 0, 0.08) 0px 8px 24px;
+    --font-heading: 'Volkhov', Georgia, serif;
+    --font-body: 'DM Sans', sans-serif;
+}
+
+/* --- Layout Reset --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-yellow);
+    color: var(--text-dark);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+
+/* --- Navigation Header --- */
+.Navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    background: transparent;
+}
+
+.Navbar-brand {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.Navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.Navbar-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 16px;
+    transition: opacity 0.2s;
+}
+
+.Navbar-links a:hover {
+    opacity: 0.7;
+}
+
+/* --- Base Buttons --- */
+.Button {
+    border: none;
+    padding: 12px 24px;
+    border-radius: 24px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.2s ease;
+}
+
+.Button:active {
+    transform: scale(0.97);
+}
+
+.Button--red {
+    background-color: var(--accent-red);
+    color: #ffffff;
+}
+
+.Button--red:hover {
+    filter: brightness(0.9);
+}
+
+.Button--secondary {
+    background-color: transparent;
+    color: var(--text-dark);
+    border: 2px solid var(--text-dark);
+}
+
+.Button--secondary:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+/* --- Layout & Views --- */
+.App-content {
+    padding: 40px 48px;
+}
+
+.View {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+.Hidden {
+    display: none !important;
+}
+
+.Content-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 40px;
+}
+
+.Center-text {
+    text-align: center;
+}
+
+/* --- Hero Section & Pinterest-Style Layout --- */
+.Hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 40px auto 0 auto;
+}
+
+.Hero-text h1 {
+    font-family: var(--font-heading);
+    font-size: 64px;
+    font-weight: 700;
+    color: var(--accent-red);
+    line-height: 1.1;
+    margin-bottom: 24px;
+}
+
+.Hero-text p {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--text-dark);
+    margin-bottom: 32px;
+    max-width: 480px;
+}
+
+.Hero-actions {
+    display: flex;
+    gap: 16px;
+}
+
+/* --- Mock Interactive Layout (Abstract Books Stack) --- */
+.Hero-visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 450px;
+}
+
+.Card-stack {
+    position: relative;
+    width: 350px;
+    height: 400px;
+}
+
+.Floating-card {
+    position: absolute;
+    border-radius: 32px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: var(--card-shadow);
+}
+
+.Card-1 {
+    width: 160px;
+    height: 220px;
+    background-color: #A3D8EC; /* Blue placeholder */
+    top: 0;
+    left: 0;
+    transform: rotate(-6deg);
+}
+
+.Card-2 {
+    width: 240px;
+    height: 280px;
+    background-color: #EFA68B; /* Soft terracotta */
+    top: 60px;
+    left: 60px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.Search-pill {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(4px);
+    padding: 12px 20px;
+    border-radius: 24px;
+    font-weight: 700;
+    color: var(--accent-red);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.Card-3 {
+    width: 180px;
+    height: 240px;
+    background-color: #C0D684; /* Soft sage green */
+    bottom: 0;
+    right: -20px;
+    transform: rotate(8deg);
+}
+
+/* --- Form Fields --- */
+.Form-container {
+    max-width: 400px;
+    margin: 32px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.Inline-form {
+    display: flex;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.Input-field {
+    width: 100%;
+    padding: 16px 24px;
+    border-radius: 24px;
+    border: 2px solid transparent;
+    background-color: #ffffff;
+    font-family: var(--font-body);
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.Input-field:focus {
+    border-color: var(--accent-red);
+}
+
+/* --- Content Views Styles --- */
+h2 {
+    font-family: var(--font-heading);
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.Lead-text {
+    font-size: 22px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.Success-box {
+    background-color: #ffffff;
+    border-left: 6px solid #4CAF50;
+    padding: 24px;
+    border-radius: 16px;
+    margin-top: 24px;
+    text-align: left;
+}
+
+.Error-text {
+    color: var(--accent-red);
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* --- Dynamic Book Cards Grid --- */
+.Books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 32px;
+    margin-top: 32px;
+}
+
+.Book-card {
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.2s ease;
+}
+
+.Book-card:hover {
+    transform: translateY(-4px);
+}
+
+.Book-tag {
+    display: inline-block;
+    background-color: var(--bg-yellow);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.Book-card h3 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.Book-card p {
+    color: var(--text-muted);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

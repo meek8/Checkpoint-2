@@ -1,0 +1,98 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seasonal Chapters</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..1000;1,9..40,400..1000&family=Volkhov:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <script defer src="app.js"></script>
+</head>
+<body>
+
+    <header class="Navbar">
+        <div class="Navbar-brand" onclick="navigate('home')">📚 Seasonal Chapters</div>
+        <nav class="Navbar-links">
+            <a href="#about" onclick="navigate('about'); return false;">About</a>
+            <a href="#summer" onclick="navigate('summer'); return false;">Summer List</a>
+            <button class="Button Button--red" onclick="navigate('signup')">Sign Up</button>
+        </nav>
+    </header>
+
+    <main id="app-root" class="App-content">
+        
+        <section id="view-home" class="View">
+            <div class="Hero">
+                <div class="Hero-visual">
+                    <div class="Card-stack">
+                        <div class="Floating-card Card-1"></div>
+                        <div class="Floating-card Card-2">
+                            <div class="Search-pill">🔍 summer reading list</div>
+                        </div>
+                        <div class="Floating-card Card-3"></div>
+                    </div>
+                </div>
+                <div class="Hero-text">
+                    <h1>Search for a story</h1>
+                    <p>What do you want to read next? Dive into our exclusive, member-only seasonal selections curated specifically for your mood.</p>
+                    <div class="Hero-actions">
+                        <button class="Button Button--red" onclick="navigate('summer')">Explore Summer List</button>
+                        <button class="Button Button--secondary" onclick="navigate('about')">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-about" class="View Hidden">
+            <div class="Content-wrapper">
+                <h2>About Seasonal Chapters</h2>
+                <p class="Lead-text">We believe that every season has its own distinct literary rhythm.</p>
+                <p>Seasonal Chapters is a boutique literary community. We curate ultra-focused reading packages four times a year. Our Summer Reading List is reserved strictly for members with a valid access token to protect our exclusive publisher relationships and advanced reading copies.</p>
+            </div>
+        </section>
+
+        <section id="view-signup" class="View Hidden">
+            <div class="Content-wrapper Center-text">
+                <h2>Join the Chapter</h2>
+                <p>Register below to receive your immediate seasonal unlock token via our member dataset dispatch.</p>
+                <form id="signup-form" class="Form-container" onsubmit="handleSignUp(event)">
+                    <input type="text" id="member-name" placeholder="Your Name" required class="Input-field">
+                    <input type="email" id="member-email" placeholder="Your Email Address" required class="Input-field">
+                    <button type="submit" class="Button Button--red full-width">Generate Access Code</button>
+                </form>
+                <div id="signup-success" class="Success-box Hidden"></div>
+            </div>
+        </section>
+
+        <section id="view-summer" class="View Hidden">
+            <div class="Content-wrapper">
+                
+                <div id="auth-gate" class="Gate-container">
+                    <h2>🔒 Members Only</h2>
+                    <p>Please type your secret passcode token to fetch the live curation from Airtable.</p>
+                    <div class="Inline-form">
+                        <input type="password" id="passcode-input" placeholder="Enter Passcode Token" class="Input-field">
+                        <button class="Button Button--red" onclick="verifyGateCode()">Unlock List</button>
+                    </div>
+                    <p id="gate-error" class="Error-text Hidden">Invalid Code. Hint: Use the code generated from the Sign Up page.</p>
+                </div>
+
+                <div id="protected-content" class="Hidden">
+                    <div class="List-header">
+                        <h2>☀️ The Summer Reading Curation</h2>
+                        <p class="Subtitle">Pulled dynamically from your active backend pipeline.</p>
+                    </div>
+                    <div id="books-grid" class="Books-grid">
+                        <div class="Loading-spinner">Fetching data stream...</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
