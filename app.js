@@ -1,28 +1,22 @@
-/**
- * Application State
- */
+
 const state = {
     currentView: 'home',
     generatedToken: null,
     isAuthenticated: false,
-    // Configuration details for external datasets
+    // Configuration details 
     airtable: {
-        baseId: 'appoG9FS9b58hwloT/tblg5V5JcBO1uCMou/viwor4yAb2bPUucXH',
+        baseId: 'appoG9FS9b58hwloT',
         tableName: 'SummerBooks',
-        apiKey: 'YpatQhtE1crWLnHLiG.1761390f63fc8f804701b45dcb7c9c1a04fd321f9fceb6d8335c753db3f66609' // Treat securely in production
+        apiKey: 'YpatQhtE1crWLnHLiG.1761390f63fc8f804701b45dcb7c9c1a04fd321f9fceb6d8335c753db3f66609'
     }
 };
 
-/**
- * SPA Router Engine
- */
 function navigate(viewName) {
-    // 1. Hide all views
+    
     document.querySelectorAll('.View').forEach(view => {
         view.classList.add('Hidden');
     });
 
-    // 2. Unhide the requested view
     const targetView = document.querySelector(`#view-${viewName}`);
     if (targetView) {
         targetView.classList.remove('Hidden');
@@ -33,9 +27,6 @@ function navigate(viewName) {
     console.log(`🗺️ Navigated route to: ${viewName}`);
 }
 
-/**
- * Registration API Layer (Local Client Dataset Engine)
- */
 function handleSignUp(event) {
     event.preventDefault();
     
@@ -58,21 +49,16 @@ function handleSignUp(event) {
     document.querySelector('#signup-form').reset();
 }
 
-/**
- * Access Code Gate Verification System
- */
 function verifyGateCode() {
     const inputField = document.querySelector('#passcode-input');
     const errorMsg = document.querySelector('#gate-error');
     
-    // Validate entry against active user state variable token
     if (state.generatedToken && inputField.value.trim() === state.generatedToken) {
         state.isAuthenticated = true;
         errorMsg.classList.add('Hidden');
         document.querySelector('#auth-gate').classList.add('Hidden');
         document.querySelector('#protected-content').classList.remove('Hidden');
         
-        // Execute external asynchronous microservice API extraction pipeline
         fetchAirtableReadingList();
     } else {
         errorMsg.classList.remove('Hidden');
@@ -142,9 +128,9 @@ function loadFallbackDataset() {
     console.warn("⚠️ Utilizing local recovery fallback array dataset.");
     
     const sampleBooks = [
-        { fields: { Title: "The Azure Horizon", Description: "A compelling tactical overview tracking mid-century seaside design choices.", Genre: "Fiction" } },
-        { fields: { Title: "Minimalist Spaces", Description: "An exploration into structural architecture and functional design layout philosophies.", Genre: "Design" } },
-        { fields: { Title: "JavaScript & The Cloud", Description: "Deep technical breakdowns detailing decoupled frameworks and scalable SPA architecture.", Genre: "Technology" } }
+        { fields: { Title: "The Sonnets by William Shakespeare", Description: "Looking for a classic this summer? Cool off with the coolest, unparalleled, innovative, the GOAT, William Shakespeare in The Sonnets. The travel-sized edition is perfect to bring along, beachside. 😎", Genre: "Lyric Poetry" } },
+        { fields: { Title: "Russian Alphabet In 33 Moves by Olga Nather", Description: "Ready to take a dip into a new challenge this summer? The author, Olga Nather, is serving a fun beginner's guide that teaches the Russian alphabet through visual mnemonics. With only 38 pages, you will learn the Russian Alphabet in a breeze! Take it on a train 🚂, plane ✈️, or bus 🚎.", Genre: "Language Learning" } },
+        { fields: { Title: "React by Alex Banks", Description: "Deep technical breakdowns detailing decoupled frameworks and scalable SPA architecture.", Genre: "Technology" } }
     ];
     
     gridContainer.innerHTML = '';
